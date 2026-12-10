@@ -24,6 +24,19 @@
   
   const i18n = translations[langKey] || translations.vi;
 
+  const escapeHtml = (value) =>
+    String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+  // Tên khách mời (nhận từ "tín hiệu" gắn trên link danh sách khách mời).
+  const guestName = String(
+    (templateData && templateData.guestName) || window.__guestName || "",
+  ).trim();
+
   const css = [
     "* { margin: 0; padding: 0; box-sizing: border-box; }",
     ":host {",
@@ -39,9 +52,9 @@
     ":host(.away) { opacity: 0 !important; pointer-events: none !important; visibility: hidden !important; }",
     ".invite-wrapper { position: relative; width: 340px; text-align: center; transition: all 0.6s ease; }",
     ".invite-title { color: #8d6e63; font-size: 20px; letter-spacing: 3px; margin-bottom: 20px; }",
-    ".invite-guest { font-size: 22px; color: #6d4c41; margin-bottom: 8px; font-weight: 500; }",
+    ".invite-guest { font-size: 22px; color: #6d4c41; font-weight: 500; margin: 0 0 4px; }",
     ".couple-name { margin-top: 20px; font-family: 'Great Vibes', cursive; font-size: 34px; color: #b08968; }",
-    ".invite-line { width: 160px; height: 1px; background: #c9a961; margin: 15px auto 40px; }",
+    ".invite-line { width: 160px; height: 1px; background: #c9a961; margin: 6px auto 40px; }",
     ".envelope { position: relative; width: 260px; margin: auto; }",
     ".envelope img { width: 100%; display: block; }",
     ".waxseal { position: absolute; top: 62%; left: 50%; transform: translate(-50%, -50%); width: 90px; height: 90px; border-radius: 50%; overflow: hidden; animation: bumpbamp 1.5s infinite alternate; }",
@@ -73,6 +86,7 @@
   container.innerHTML = [
     '<div class="invite-wrapper" id="envelope-wrapper">',
     '  <div class="invite-title">' + i18n.inviteTitle + '</div>',
+    guestName ? '  <div class="invite-guest">' + escapeHtml(guestName) + '</div>' : '',
     '  <div class="invite-line"></div>',
     '  <div class="envelope">',
     '    <img src="https://i.postimg.cc/Dz74SwKY/envelope2.png">',

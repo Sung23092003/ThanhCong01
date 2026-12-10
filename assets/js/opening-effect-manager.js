@@ -22,16 +22,11 @@ if (
     constructor() {
       this.__version = OPENING_EFFECT_MANAGER_VERSION;
       this.effectMap = {
-        door: "/assets/animations/opening/wedding-gate.js",
-        flower: "/assets/animations/opening/flower.js",
         camera: "/assets/animations/opening/camera.js",
         video: "/assets/animations/opening/video.js",
-        heartcard: "/assets/animations/opening/heart-card.js",
         envelope: "/assets/animations/opening/envelope.js",
         saveDateBloom: "/assets/animations/opening/save-date-bloom.js",
         savedatebloom: "/assets/animations/opening/save-date-bloom.js",
-        weddingDoorCurtain: "/assets/animations/opening/wedding-door-curtain.js",
-        weddingdoorcurtain: "/assets/animations/opening/wedding-door-curtain.js",
       };
       this.currentEffect = null;
       this.shadowRoot = null;

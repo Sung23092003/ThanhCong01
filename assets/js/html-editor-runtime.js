@@ -4,6 +4,11 @@
 
     console.log('[HTML Editor Runtime] Script loaded and initialized');
 
+    // Old saved HTML can mark the full-screen chrome wrapper as editable.
+    // Clear that stale marker in both editor and preview contexts so the
+    // generic editable pointer-events rule cannot turn it into a click shield.
+    document.getElementById('final-mobile-chrome')?.removeAttribute('data-editable');
+
     // ── Scope Syncing ───────────────────────────────────────────────────────
     const syncScopeToLocalStorage = (scope) => {
         if (!scope || !scope.key) return;
@@ -129,6 +134,7 @@
     if (!window.__isPreviewMode) {
         addStyle('editor-styles',
             '[data-editable],[data-editor-id],[data-image-editable],[data-edit-map],[data-edit-map-href],img{pointer-events:auto!important;touch-action:none!important;}' +
+            '#final-mobile-chrome{pointer-events:none!important;touch-action:auto!important;outline:none!important;cursor:default!important;}' +
             '.word-rotate-coords{pointer-events:none!important;}' +
             '[data-editable],[data-editor-id],[data-image-editable],[data-edit-map],[data-edit-map-href],img{outline:2px dashed transparent;outline-offset:2px;transition:outline-color 0.15s,outline-offset 0.15s,box-shadow 0.15s;cursor:move;}' +
             '[data-editable]:hover,[data-editor-id]:hover,[data-image-editable]:hover,[data-edit-map]:hover,[data-edit-map-href]:hover,img:hover{outline-color:#a855f7!important;cursor:move;}' +
@@ -227,14 +233,14 @@
 
     const CLICK_MUSIC_ICON_ID = '1005';
     const CLICK_MUSIC_STYLE = `
-      @keyframes hiweb-click-music-spin {
+      @keyframes nhathiep-click-music-spin {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
       }
 
-      #musicToggle.hiweb-click-music-button,
-      #music-toggle.hiweb-click-music-button,
-      .music-btn.hiweb-click-music-button {
+      #musicToggle.nhathiep-click-music-button,
+      #music-toggle.nhathiep-click-music-button,
+      .music-btn.nhathiep-click-music-button {
         position: fixed !important;
         right: 24px !important;
         bottom: 24px !important;
@@ -259,7 +265,7 @@
         transform: none !important;
       }
 
-      .hiweb-click-music-button .hiweb-click-music-label {
+      .nhathiep-click-music-button .nhathiep-click-music-label {
         color: #ffffff !important;
         font-family: Georgia, "Times New Roman", serif !important;
         font-size: 16px !important;
@@ -270,7 +276,7 @@
         pointer-events: none !important;
       }
 
-      .hiweb-click-music-button .music-icon {
+      .nhathiep-click-music-button .music-icon {
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
@@ -283,7 +289,7 @@
         transform-origin: 50% 50% !important;
       }
 
-      .hiweb-click-music-button .music-icon img {
+      .nhathiep-click-music-button .music-icon img {
         width: 100% !important;
         height: 100% !important;
         object-fit: contain !important;
@@ -291,16 +297,16 @@
         display: block !important;
       }
 
-      .hiweb-click-music-button.playing .music-icon,
-      .hiweb-click-music-button.is-playing .music-icon,
-      .hiweb-click-music-button .music-icon.is-playing {
-        animation: hiweb-click-music-spin 3s linear infinite !important;
+      .nhathiep-click-music-button.playing .music-icon,
+      .nhathiep-click-music-button.is-playing .music-icon,
+      .nhathiep-click-music-button .music-icon.is-playing {
+        animation: nhathiep-click-music-spin 3s linear infinite !important;
       }
 
       @media (max-width: 520px) {
-        #musicToggle.hiweb-click-music-button,
-        #music-toggle.hiweb-click-music-button,
-        .music-btn.hiweb-click-music-button {
+        #musicToggle.nhathiep-click-music-button,
+        #music-toggle.nhathiep-click-music-button,
+        .music-btn.nhathiep-click-music-button {
           right: 14px !important;
           bottom: 14px !important;
           min-width: 132px !important;
@@ -310,11 +316,11 @@
           gap: 5px !important;
         }
 
-        .hiweb-click-music-button .hiweb-click-music-label {
+        .nhathiep-click-music-button .nhathiep-click-music-label {
           font-size: 14px !important;
         }
 
-        .hiweb-click-music-button .music-icon {
+        .nhathiep-click-music-button .music-icon {
           width: 40px !important;
           height: 40px !important;
           min-width: 40px !important;
@@ -350,8 +356,9 @@
         }
 
         if (button) {
-            button.classList.remove('hiweb-click-music-button');
-            button.querySelector('.hiweb-click-music-label')?.remove();
+            // Xóa cả tên class cũ (hiweb-*) để thiệp đã publish trước đây không sót nhãn cũ.
+            button.classList.remove('hiweb-click-music-button', 'nhathiep-click-music-button');
+            button.querySelectorAll('.hiweb-click-music-label, .nhathiep-click-music-label').forEach((el) => el.remove());
         }
         if (iconId !== CLICK_MUSIC_ICON_ID) {
             document.getElementById('hiweb-click-music-style')?.remove();
@@ -372,10 +379,10 @@
         style.textContent = CLICK_MUSIC_STYLE;
         document.head.appendChild(style);
 
-        button.classList.add('hiweb-click-music-button');
-        if (!button.querySelector('.hiweb-click-music-label')) {
+        button.classList.add('nhathiep-click-music-button');
+        if (!button.querySelector('.nhathiep-click-music-label')) {
             const label = document.createElement('span');
-            label.className = 'hiweb-click-music-label';
+            label.className = 'nhathiep-click-music-label';
             label.textContent = 'CLICK MUSIC';
             button.insertBefore(label, musicIcon);
         }
@@ -4869,17 +4876,19 @@
             if (!audioElement) { audioElement = document.createElement('audio'); audioElement.id = 'bgMusic'; audioElement.style.display = 'none'; document.body.appendChild(audioElement); }
             try {
                 if (src) {
-                    Array.from(audioElement.querySelectorAll('source')).forEach(s => s.remove());
-                    const sourceEl = document.createElement('source'); sourceEl.src = src; sourceEl.type = 'audio/mpeg';
-                    audioElement.appendChild(sourceEl); audioElement.load();
+                    const existingSource = audioElement.querySelector('source');
+                    const currentSrc = existingSource?.getAttribute('src') || audioElement.getAttribute('src') || '';
+                    if (currentSrc !== src) {
+                        Array.from(audioElement.querySelectorAll('source')).forEach(s => s.remove());
+                        const sourceEl = document.createElement('source'); sourceEl.src = src; sourceEl.type = 'audio/mpeg';
+                        audioElement.appendChild(sourceEl);
+                        audioElement.setAttribute('src', src);
+                    }
                 }
-                if (isPlaying) {
-                    const playPromise = audioElement.play();
-                    if (playPromise !== undefined) playPromise.catch(error => {
-                        console.warn('Audio autoplay failed:', error.message);
-                        postMsg({ type: 'MUSIC_AUTOPLAY_FAILED', reason: error.message });
-                    });
-                } else { audioElement.pause(); audioElement.currentTime = 0; }
+                // In editor mode, sidebar <audio> handles playback; keep iframe audio paused/muted to avoid double-playback stutter.
+                audioElement.muted = true;
+                audioElement.pause();
+                audioElement.currentTime = 0;
             } catch (error) { console.error('Error handling music sync:', error); postMsg({ type: 'MUSIC_SYNC_ERROR', error: error.message }); }
         }
 
@@ -4899,12 +4908,18 @@
 
                 // Update audio source
                 if (url) {
-                    Array.from(audioElement.querySelectorAll('source')).forEach(s => s.remove());
-                    const sourceEl = document.createElement('source');
-                    sourceEl.src = url;
-                    sourceEl.type = 'audio/mpeg';
-                    audioElement.appendChild(sourceEl);
-                    audioElement.load();
+                    const existingSource = audioElement.querySelector('source');
+                    const currentUrl = existingSource?.getAttribute('src') || audioElement.getAttribute('src') || '';
+                    if (currentUrl !== url) {
+                        Array.from(audioElement.querySelectorAll('source')).forEach(s => s.remove());
+                        const sourceEl = document.createElement('source');
+                        sourceEl.src = url;
+                        sourceEl.type = 'audio/mpeg';
+                        audioElement.appendChild(sourceEl);
+                        audioElement.setAttribute('src', url);
+                    }
+                    audioElement.muted = true;
+                    if (!audioElement.paused) audioElement.pause();
 
                     // Set metadata attributes
                     if (title) audioElement.setAttribute('data-title', title);

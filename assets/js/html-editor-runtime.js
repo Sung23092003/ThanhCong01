@@ -356,12 +356,12 @@
         }
 
         if (button) {
-            // Xóa cả tên class cũ (hiweb-*) để thiệp đã publish trước đây không sót nhãn cũ.
-            button.classList.remove('hiweb-click-music-button', 'nhathiep-click-music-button');
-            button.querySelectorAll('.hiweb-click-music-label, .nhathiep-click-music-label').forEach((el) => el.remove());
+            // Xóa cả tên class cũ (nhathieponline-*) để thiệp đã publish trước đây không sót nhãn cũ.
+            button.classList.remove('nhathieponline-click-music-button', 'nhathiep-click-music-button');
+            button.querySelectorAll('.nhathieponline-click-music-label, .nhathiep-click-music-label').forEach((el) => el.remove());
         }
         if (iconId !== CLICK_MUSIC_ICON_ID) {
-            document.getElementById('hiweb-click-music-style')?.remove();
+            document.getElementById('nhathieponline-click-music-style')?.remove();
             if (button && !button.classList.contains('music-toggle') && (button.id === 'music-toggle' || button.id === 'musicToggle')) {
                 button.classList.add('music-toggle');
             }
@@ -373,9 +373,9 @@
         if (iconId) musicIcon.setAttribute('data-icon-id', iconId);
         if (iconId !== CLICK_MUSIC_ICON_ID || !button) return;
 
-        document.getElementById('hiweb-click-music-style')?.remove();
+        document.getElementById('nhathieponline-click-music-style')?.remove();
         const style = document.createElement('style');
-        style.id = 'hiweb-click-music-style';
+        style.id = 'nhathieponline-click-music-style';
         style.textContent = CLICK_MUSIC_STYLE;
         document.head.appendChild(style);
 
@@ -3947,11 +3947,11 @@
         window.addEventListener('resize', () => { if (currentSelectedImage && selectionHandles) showSelectionHandles(currentSelectedImage); });
 
         document.addEventListener('dragover', (e) => {
-            if (e.dataTransfer?.types && Array.from(e.dataTransfer.types).includes('application/x-hiweb-image')) e.preventDefault();
+            if (e.dataTransfer?.types && Array.from(e.dataTransfer.types).includes('application/x-nhathieponline-image')) e.preventDefault();
         });
 
         document.addEventListener('drop', (e) => {
-            const raw = e.dataTransfer ? (e.dataTransfer.getData('application/x-hiweb-image') || e.dataTransfer.getData('text/plain') || '') : '';
+            const raw = e.dataTransfer ? (e.dataTransfer.getData('application/x-nhathieponline-image') || e.dataTransfer.getData('text/plain') || '') : '';
             if (!raw) return;
             let url = raw, rotation = 0, scale = 1;
             try { const p = JSON.parse(raw); if (p?.url) { url = p.url; rotation = p.rotation || 0; scale = p.scale || 1; } } catch { }
@@ -4766,7 +4766,7 @@
         if (data.type === 'SCROLL_TO_IMAGE' && data.id) {
             let el = document.querySelector('[data-image-editable="' + data.id + '"]') ||
                 document.querySelector('[data-editable="' + data.id + '"]') ||
-                document.querySelector('[data-hiweb-library-id="' + data.id + '"]') ||
+                document.querySelector('[data-nhathieponline-library-id="' + data.id + '"]') ||
                 document.querySelector('img[alt="' + data.id + '"]');
             if (!el && data.id.startsWith('auto-img-')) {
                 const idx = parseInt(data.id.replace('auto-img-', ''));

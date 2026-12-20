@@ -17,7 +17,7 @@
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      background-image: url("https://i.postimg.cc/QMPdYPds/bgopen.png");
+      background-image: url("https://cdn.nhathieponline.com/phuc-vu-thiep-cuoi/bgopen.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -152,8 +152,8 @@
   container.innerHTML = `
     <div class="save-date-title">Save <br> the Date</div>
     <div class="save-date-image-box">
-      <img class="save-date-flower" src="https://i.postimg.cc/1tZLzcW8/floweropen.png" alt="" />
-      <img class="save-date-click-icon" src="https://i.postimg.cc/k5WpLR7H/iconclickopen.png" alt="" />
+      <img class="save-date-flower" src="https://cdn.nhathieponline.com/phuc-vu-thiep-cuoi/floweropen.png" alt="" />
+      <img class="save-date-click-icon" src="https://cdn.nhathieponline.com/phuc-vu-thiep-cuoi/iconclickopen.png" alt="" />
     </div>
   `;
   shadowRoot.appendChild(container);
